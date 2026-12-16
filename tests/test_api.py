@@ -74,7 +74,6 @@ def test_control_scenario(client):
     assert book(client, "b1").status_code == 201
     assert book(client, "b2", start=11, end=12).status_code == 409
     assert state(client) == ["b1"]
-    # отклонённый id b2 остался свободным
     assert book(client, "b2", start=12, end=13).status_code == 201
     assert book(client, "b3", room="B").status_code == 201
     assert client.delete("/bookings/b1").status_code == 204
