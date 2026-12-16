@@ -23,7 +23,7 @@ def state(client):
 
 def test_create_and_cancel(client):
     response = book(client, "b1")
-    assert response.status_code == 200
+    assert response.status_code == 201
     assert response.json() == {"id": "b1"}
     assert state(client) == ["b1"]
 
